@@ -1,47 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tagda Malai Chaap - UPI Payment</title>
-<style>
-body{font-family:Arial, sans-serif;background:#fff8f0;margin:0;padding:0;text-align:center}
-.container{padding:20px}
-h1{color:#d62828}
-button{padding:12px 20px;background:#e63946;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin-top:10px}
-input{padding:10px;margin:8px;width:80%;max-width:300px}
-.qr{margin-top:20px}
-</style>
+    <meta charset="UTF-8">
+    <title>My Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background: #0d6efd;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #222;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #0d6efd;
+        }
+
+        section {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #084298;
+        }
+
+        @media(max-width: 600px){
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<div class="container">
-<h1>Tagda Malai Chaap - Prayagraj</h1>
-<p>Scan & Pay via UPI</p>
 
-<input type="number" id="amount" placeholder="Enter Amount" required><br>
-<button onclick="generateQR()">Generate UPI QR</button>
+<header>
+    <h1>Welcome to My Website</h1>
+    <p>Building Something Amazing 🚀</p>
+</header>
 
-<div class="qr">
-<img id="upiQR" src="" width="220">
-</div>
+<nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+</nav>
 
-<p><b>UPI ID:</b> 8447756647@upi</p>
-<p>Supports: PhonePe | Google Pay | Paytm | BHIM</p>
+<section>
+    <h2>About Us</h2>
+    <p>This is a simple modern website created using HTML and CSS.</p>
+</section>
 
-</div>
+<section>
+    <h2>Our Services</h2>
 
-<script>
-function generateQR(){
-  var amount = document.getElementById('amount').value;
-  if(amount === "" || amount <= 0){
-    alert("Please enter valid amount");
-    return;
-  }
-  var upi = "upi://pay?pa=8447756647@upi&pn=TagdaMalaiChaap&am="+amount+"&cu=INR";
-  var qrURL = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(upi);
-  document.getElementById('upiQR').src = qrURL;
-}
-</script>
+    <div class="card-container">
+        <div class="card">
+            <h3>Web Design</h3>
+            <p>Modern and responsive designs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Development</h3>
+            <p>Clean and optimized code.</p>
+        </div>
+
+        <div class="card">
+            <h3>Support</h3>
+            <p>24/7 customer support.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Contact Us</h2>
+    <p>Email: example@email.com</p>
+    <button>Send Message</button>
+</section>
+
+<footer>
+    <p>© 2026 My Website. All rights reserved.</p>
+</footer>
 
 </body>
 </html>
